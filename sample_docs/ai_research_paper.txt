@@ -1,0 +1,50 @@
+SCALABLE TRANSFORMER ARCHITECTURES: EMPIRICAL BENCHMARKS ON SPARSE ATTENTION
+Dr. Elena Rostova, Dr. Kenji Takahashi, Dr. Sarah Lin
+Artificial Intelligence Research Lab, Institute of Advanced Technology
+Published: September 14, 2026 | ArXiv ID: 2609.08124v2
+
+--- Page 1 ---
+ABSTRACT
+Standard multi-head self-attention mechanisms exhibit quadratic O(N^2) computational and memory complexity with respect to sequence length N, presenting a critical bottleneck for ultra-long context window reasoning. In this work, we propose Adaptive Sparse Multi-Head Attention (ASMHA), a dynamic attention sparsity routing algorithm that clusters sequence tokens using hierarchical k-means approximations in the latent embedding space. Across extensive evaluations on the LongBench and LRA benchmarks, ASMHA reduces FLOPs by 64.3% and GPU peak memory consumption by 52.8% during sequence processing of lengths up to 128,000 tokens, while retaining 99.4% of dense attention accuracy. Code and checkpoints are released publicly under the Apache 2.0 license at https://github.com/ait-lab/asmha-sparse.
+
+1. INTRODUCTION & PROBLEM FORMULATION
+The fundamental self-attention operation calculates:
+Attention(Q, K, V) = softmax((Q * K^T) / sqrt(d_k)) * V
+where queries Q, keys K, and values V are linear projections of input embeddings. When processing an input token sequence of length N, evaluating Q * K^T requires computing N x N pairwise inner products, producing a full dense attention matrix. In applications such as scientific literature synthesis, genomic sequencing, and whole-codebase understanding where N exceeds 64k tokens, dense computation saturates modern H100 GPU HBM memory.
+
+--- Page 2 ---
+2. METHODOLOGY: ADAPTIVE SPARSE MULTI-HEAD ATTENTION
+ASMHA introduces a two-tier hierarchical routing mechanism:
+Tier 1: Fast Locality-Sensitive Projection. Tokens are mapped into low-dimensional hyperplanes using fixed orthogonal random vectors. Tokens within matching hyperplanes are routed into local attention blocks.
+Tier 2: Global Cross-Cluster Centroid Attention. Representative cluster centroids compute inter-cluster global attention, preserving cross-document semantic dependencies without full pairwise evaluations.
+
+Theoretical Complexity:
+- Dense Attention Time Complexity: O(N^2 * d)
+- Dense Memory Footprint: O(N^2 + N * d)
+- ASMHA Time Complexity: O(N * sqrt(N) * d)
+- ASMHA Memory Footprint: O(N * d * log(N))
+
+3. EMPIRICAL RESULTS & BENCHMARKS
+We evaluated our architecture against standard Transformer baselines on machine translation (WMT-14 En-De), summarization (GovReport), and question answering (NarrativeQA). Experiments were conducted on an 8x NVIDIA H100 80GB SXM5 cluster.
+
+Comparative Performance Table:
+| Model Variant | Sequence Length | BLEU Score | ROUGE-L | Latency (ms) | Peak VRAM (GB) |
+| Standard Dense Transformer | 8,192 | 34.2 | 48.7 | 142.5 | 38.4 |
+| FlashAttention-2 Baseline | 8,192 | 34.2 | 48.7 | 86.1 | 24.1 |
+| Linformer Baseline | 8,192 | 31.8 | 44.2 | 74.3 | 18.2 |
+| ASMHA (Ours - Balanced) | 8,192 | 34.1 | 48.5 | 51.2 | 11.4 |
+| ASMHA (Ours - Long Context) | 65,536 | 33.9 | 48.1 | 184.6 | 28.6 |
+
+--- Page 3 ---
+4. ABLATION STUDIES & LIMITATIONS
+While ASMHA delivers dramatic efficiency gains, we observe two notable limitations:
+1. Short Sequence Overhead: For short sequences where N < 1,024, the overhead of computing cluster centroids offsets sparsity benefits, making standard FlashAttention-2 roughly 8% faster.
+2. Sensitivity to Routing Hyperparameter: If the cluster count k is chosen below 16 in dense mathematical reasoning tasks, fine-grained cross-token references can be prematurely filtered, causing a 1.2% drop in token prediction accuracy.
+
+5. CONCLUSION & FUTURE WORK
+Adaptive Sparse Multi-Head Attention represents a scalable pathway toward efficient million-token context reasoning in open-source foundation models. Future directions include hardware-native Triton kernel optimizations and extending hierarchical routing to multimodal video architectures.
+
+References & Correspondence:
+Lead author: Dr. Elena Rostova (elena.rostova@ait-lab.org).
+Work supported by National Science Grant #NSF-AI-2025-9912.
+Final camera-ready deadline: December 1, 2026.

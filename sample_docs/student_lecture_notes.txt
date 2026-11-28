@@ -1,0 +1,63 @@
+CS201: ADVANCED OBJECT-ORIENTED PROGRAMMING IN C++
+Course Instructor: Prof. Alan Vance
+Department of Computer Science & Engineering
+Lecture 04: Object-Oriented Principles, Polymorphism, and Dynamic Memory
+
+--- Page 1 ---
+1. Course Overview & Core Paradigms
+Welcome to Lecture 4. Object-Oriented Programming (OOP) is a programming paradigm based on the concept of "objects", which can contain data in the form of fields (often known as attributes or properties) and code in the form of procedures (often known as methods).
+
+The four fundamental pillars of OOP are:
+1. Encapsulation: Bundling the data and the methods that operate on that data into a single unit (class), while restricting direct access to internal components using access specifiers (`private`, `protected`, `public`).
+2. Abstraction: Hiding internal implementation complexity and exposing only necessary interfaces to external users via abstract classes or pure virtual methods.
+3. Inheritance: A mechanism where a new class (derived class) inherits properties and behavior from an existing class (base class), establishing an "is-a" relationship and promoting code reusability.
+4. Polymorphism: The ability of entities to take on multiple forms. In C++, polymorphism manifests in two primary forms:
+   - Compile-Time Polymorphism (Static Binding): Achieved via Function Overloading and Operator Overloading.
+   - Run-Time Polymorphism (Dynamic Binding): Achieved using Virtual Functions, base class pointers/references, and Virtual Method Tables (vtable).
+
+--- Page 2 ---
+2. Polymorphism and Virtual Method Tables (vtable)
+Dynamic dispatch is implemented in C++ compilers using a virtual table. When a class declares at least one `virtual` function, the compiler inserts a hidden pointer called `_vptr` into every instance of that class. The `_vptr` points to a static array of function pointers (the vtable) associated with that class.
+
+Key Definition:
+Virtual Function: A member function in a base class that you expect to override in derived classes. When you refer to a derived class object using a pointer or reference to the base class, you can call a virtual function for that object and execute the derived class's version of the function.
+
+Syntax Example:
+```cpp
+class Shape {
+public:
+    virtual double calculateArea() const = 0; // Pure virtual function
+    virtual ~Shape() {} // Crucial virtual destructor to prevent memory leaks!
+};
+
+class Rectangle : public Shape {
+private:
+    double width, height;
+public:
+    Rectangle(double w, double h) : width(w), height(h) {}
+    double calculateArea() const override {
+        return width * height;
+    }
+};
+```
+
+Common Exam Pitfall:
+Failure to declare a virtual destructor in a polymorphic base class causes undefined behavior when deleting a derived object through a base pointer. The derived destructor will not execute, leaking heap allocations!
+
+--- Page 3 ---
+3. Memory Management: Stack vs. Heap Allocation
+C++ programs divide memory into distinct regions:
+- Stack: High-speed, contiguous memory managed automatically by the compiler. Stack frames allocate local variables and function call contexts. Stack allocations have strict scope lifetimes and fixed size limits.
+- Heap: Dynamic memory allocated at runtime using `new` and freed using `delete`. It permits arbitrary lifetime control but incurs memory allocation overhead and risks memory leaks, dangling pointers, and heap fragmentation.
+
+Memory Comparison Table:
+| Memory Region | Allocation Mechanism | Deallocation Responsibility | Access Speed | Typical Lifetime |
+| Stack | Automatic upon function entry | Automatic on scope exit | Extremely Fast (L1/L2 cache friendly) | Function or block duration |
+| Heap | Manual via new or malloc | Manual via delete/free or RAII | Slower (pointer indirection) | Explicit until deleted |
+| BSS / Data | Static during compile/load | Automatic at program exit | Fast | Entire program duration |
+
+Important RAII Rule:
+Resource Acquisition Is Initialization (RAII) ensures that resources such as heap memory, mutex locks, and file handles are tied to object lifetimes and released automatically in destructors. Modern C++ heavily favors `std::unique_ptr` and `std::shared_ptr` over raw manual pointers.
+
+Exam Review Assignment:
+Submit homework 3 by October 15, 2026. The midterm examination will be held on November 10, 2026 in Hall B. Contact TA Marcus at marcus.cse@university.edu with questions.

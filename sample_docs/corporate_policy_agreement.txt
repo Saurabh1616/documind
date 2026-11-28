@@ -1,0 +1,44 @@
+DOCUMIND ENTERPRISE MASTER SERVICES AGREEMENT & SLA
+Document Reference: MSA-ENT-2026-8812
+Effective Date: January 1, 2026
+Parties: DocuMind Technologies Inc. ("Provider") and Global Enterprise Solutions Corp ("Customer")
+
+--- Page 1 ---
+1. PURPOSE & SCOPE OF ENGAGEMENT
+Provider agrees to deliver enterprise-grade intelligent document ingestion, automated semantic search, and secure LLM-assisted document analysis services ("Services") to Customer. The Services shall be hosted within Provider's SOC-2 Type II and ISO 27001 certified cloud infrastructure located in US-East and EU-West regions.
+
+2. SERVICE LEVEL COMMITMENTS & GUARANTEES
+Provider guarantees a monthly Service Uptime percentage of no less than 99.95% ("Uptime Commitment"), measured 24 hours a day, 7 days a week, excluding scheduled maintenance windows notified at least 72 hours in advance.
+
+SLA Penalty & Service Credit Schedule:
+| Monthly Uptime Percentage | Service Credit Percentage | Provider Action Required |
+| 99.95% or higher | 0% | Standard Operational Review |
+| 99.50% to 99.94% | 10% Credit on Monthly Fee | Incident Root Cause Analysis within 5 business days |
+| 99.00% to 99.49% | 25% Credit on Monthly Fee | Executive Sponsor Review & Remediation Plan |
+| Less than 99.00% | 50% Credit on Monthly Fee | Customer Option for Immediate Termination without Penalty |
+
+--- Page 2 ---
+3. INCIDENT RESPONSE & SUPPORT PROTOCOLS
+Customer technical leads may submit severity tickets 24/7 via the dedicated support portal at https://support.documind.io or via email to enterprise-support@documind.io.
+
+Support Tier Commitments:
+- Severity 1 (Critical Outage - Platform Inaccessible): Initial response time within 15 minutes. 24x7 continuous engineering escalation until resolution.
+- Severity 2 (Major Degradation - Batch Ingestion Stalled): Initial response time within 60 minutes. Workaround provided within 6 hours.
+- Severity 3 (Minor Defect / Query Anomaly): Initial response time within 4 business hours. Fix released in next bi-weekly release cycle.
+
+4. DATA PRIVACY, SECURITY & ZERO-RETENTION COMMITMENT
+Provider shall maintain zero data persistence for Customer uploaded document contents following vector embedding generation and session closure, unless explicitly designated by Customer in write-once persistent vaults.
+All customer document vectors and cached embeddings shall be encrypted at rest using AES-256 and in transit using TLS 1.3. Provider shall never use Customer proprietary documents to train, fine-tune, or calibrate public AI foundational models.
+
+--- Page 3 ---
+5. FEES, INVOICING & PAYMENT TERMS
+Customer shall pay an annual enterprise platform license fee of $120,000 USD, payable net-30 days from date of invoice. Additional vector index capacity beyond 5,000,000 pages shall be billed at $0.002 per page processed. Late payments shall accrue interest at 1.5% per month or the maximum rate permitted by law.
+
+6. LIMITATION OF LIABILITY & INDEMNIFICATION
+Neither party shall be liable for indirect, incidental, or consequential damages. Except for breaches of Section 4 (Data Privacy) or gross negligence, each party's aggregate monetary liability under this Agreement shall not exceed the total fees paid by Customer during the prior 12 months, capped at a maximum of $1,000,000 USD.
+
+7. DELIVERABLES & KEY DEADLINES
+- Provider must complete single-sign-on (SSO) SAML integration by February 15, 2026.
+- Customer security compliance audit sign-off due by March 1, 2026.
+- Full production enterprise rollout scheduled for April 1, 2026.
+- Annual SLA review meeting scheduled for November 15, 2026.
